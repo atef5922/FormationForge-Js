@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FormationForge | Master Tactical Strategy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+  <div class="controls-top">
+    <button id="themeToggle" class="btn-icon" title="Toggle Theme">
+      <i class="fas fa-moon"></i>
+      <span class="btn-text">Dark Mode</span>
+    </button>
+    <div class="zoom-controls">
+      <button id="zoomOut" class="btn-icon-small" title="Zoom Out">
+        <i class="fas fa-search-minus"></i>
+      </button>
+      <span id="zoomLevel" class="zoom-level">100%</span>
+      <button id="zoomIn" class="btn-icon-small" title="Zoom In">
+        <i class="fas fa-search-plus"></i>
+      </button>
+      <button id="resetZoom" class="btn-icon-small" title="Reset Zoom">
+        <i class="fas fa-redo"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="animated-bg"></div>
+  
+  <header class="main-header">
+    <h1>
+      <span class="icon">⚽</span>
+      <span class="title">FormationForge</span>
+    </h1>
+    <p class="subtitle">Craft winning strategies • Visualize tactical brilliance • Dominate the pitch</p>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <span class="stat-number" id="totalPlayers">0</span>
+        <span class="stat-label">Players</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="fieldPlayers">0</span>
+        <span class="stat-label">On Field</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="benchPlayers">0</span>
+        <span class="stat-label">Bench</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="form-container">
+    <div class="form-header">
+      <h3><i class="fas fa-user-plus"></i> Recruit Your Squad</h3>
+      <p>Build your dream team, one player at a time</p>
+    </div>
+    
+    <form id="playerForm" class="player-form">
+      <div class="form-group">
+        <label for="playerName">
+          <i class="fas fa-id-card"></i> Player Name
+        </label>
+        <input type="text" id="playerName" placeholder="e.g., Lionel Messi" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="playerPosition">
+          <i class="fas fa-map-marker-alt"></i> Position
+        </label>
+        <select id="playerPosition" required class="form-select">
+          <option value="">Choose Role</option>
+          <option value="Striker">⚽ Striker</option>
+          <option value="Midfielder">🎯 Midfielder</option>
+          <option value="Defender">🛡️ Defender</option>
+          <option value="Goalkeeper">🥅 Goalkeeper</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="playerCountry">
+          <i class="fas fa-flag"></i> Nationality
+        </label>
+        <select id="playerCountry" required class="form-select">
+          <option value="">Select Nation</option>
+          <option value="🇧🇩">🇧🇩 Bangladesh</option>
+          <option value="🇮🇳">🇮🇳 India</option>
+          <option value="🇵🇰">🇵🇰 Pakistan</option>
+          <option value="🇳🇵">🇳🇵 Nepal</option>
+          <option value="🇻🇳">🇻🇳 Vietnam</option>
+          <option value="🇹🇷">🇹🇷 Turkey</option>
+          <option value="🇲🇲">🇲🇲 Myanmar</option>
+          <option value="🇧🇷">🇧🇷 Brazil</option>
+          <option value="🇦🇷">🇦🇷 Argentina</option>
+          <option value="🇫🇷">🇫🇷 France</option>
+          <option value="🇩🇪">🇩🇪 Germany</option>
+          <option value="🇪🇸">🇪🇸 Spain</option>
+          <option value="🇬🇧">🇬🇧 England</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="playerNumber">
+          <i class="fas fa-hashtag"></i> Jersey #
+        </label>
+        <input type="number" id="playerNumber" placeholder="1-99" class="form-input number" min="1" max="99">
+      </div>
+
+      <button type="submit" class="btn-primary">
+        <i class="fas fa-plus-circle"></i>
+        <span>Recruit Player</span>
+      </button>
+    </form>
+    
+    <div class="formation-templates">
+      <h4><i class="fas fa-layer-group"></i> Quick Formations</h4>
+      <div class="template-buttons">
+        <button class="template-btn" data-formation="4-4-2">
+          <span class="template-name">4-4-2</span>
+          <span class="template-desc">Classic</span>
+        </button>
+        <button class="template-btn" data-formation="4-3-3">
+          <span class="template-name">4-3-3</span>
+          <span class="template-desc">Attacking</span>
+        </button>
+        <button class="template-btn" data-formation="3-5-2">
+          <span class="template-name">3-5-2</span>
+          <span class="template-desc">Midfield</span>
+        </button>
+        <button class="template-btn" data-formation="4-2-3-1">
+          <span class="template-name">4-2-3-1</span>
+          <span class="template-desc">Modern</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="formationContainer">
+    <div class="field-wrapper" id="fieldWrapper">
+      <div class="field" id="field">
+        <div class="goal left"></div>
+        <div class="goal right"></div>
+        <div class="dbox left"></div>
+        <div class="dbox right"></div>
+        <div class="midline"></div>
+        <div class="center-circle"></div>
+      </div>
+    </div>
+
+    <div class="field-info">
+      <h2 class="section-title">
+        <i class="fas fa-futbol"></i>
+        <span>The Battlefield</span>
+      </h2>
+      <div class="tactical-insight" id="tacticalInsight">
+        <i class="fas fa-lightbulb"></i>
+        <span>Drag players onto the field to start building your formation</span>
+      </div>
+    </div>
+    
+    <h2 class="section-title bench-title">
+      <i class="fas fa-users"></i>
+      <span>Reserve Squad</span>
+    </h2>
+    <div class="bench" id="bench"></div>
+  </div>
+  
+  <div class="action-buttons">
+    <button id="exportBtn" class="btn-export">
+      <i class="fas fa-download"></i>
+      <span>Capture Formation</span>
+    </button>
+    <button id="clearBtn" class="btn-secondary">
+      <i class="fas fa-trash-alt"></i>
+      <span>Clear All</span>
+    </button>
+  </div>
+  
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2025 <strong>FormationForge</strong> by <strong>Atef Ashab</strong></p>
+      <p class="footer-tagline">Crafted with passion for the beautiful game</p>
+      <div class="social-icons">
+        <a href="https://github.com/atef5922" target="_blank" title="GitHub">
+          <i class="fab fa-github"></i>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
